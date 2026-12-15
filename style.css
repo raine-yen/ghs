@@ -1,104 +1,378 @@
-/* Shared portfolio styles */
-body {
-  background: #f6f3ff;
-  color: #28233d;
+
+/* Main Website Styling */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
+body {
+    background-color: #f1f5f9;
+    color: #172033;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    overflow-wrap: break-word;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+img {
+    max-width: 100%;
+}
+
+h1, h2, h3 {
+    font-weight: bold;
+}
+
+.intro {
+    max-width: 700px;
+    margin: 20px auto;
+    line-height: 1.8;
+}
+
+/* Navigation Bar */
+
+.navbar {
+    background-color: #101d35;
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+.navbar .nav-link {
+    color: #cbd5e1;
+    padding: 8px 16px !important;
+    margin: 3px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.navbar .nav-link:hover {
+    background-color: #334765;
+    color: white;
+}
+
+.navbar .nav-link.active {
+    background-color: #2563eb;
+    color: white;
+}
+
+/* Home Page Parallax */
+
 .hero {
-  background: linear-gradient(120deg, #6f42c1, #b06cff);
-  color: #fff;
+    position: relative;
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-align: center;
+    color: white;
+    background-color: #101d35;
+}
+
+.hero-picture {
+    position: absolute;
+    top: -80px;
+    bottom: -80px;
+    left: 0;
+    right: 0;
+
+    background-image:
+        linear-gradient(rgba(10, 20, 40, 0.75), rgba(10, 20, 40, 0.75)),
+        url("https://commons.wikimedia.org/wiki/Special:FilePath/Laptop%20Programmcode.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    position: relative;
+    padding: 40px 20px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-top: 20px;
+}
+
+.hero p {
+    font-size: 1.2rem;
 }
 
 .avatar {
-  width: 150px;
-  height: 150px;
-  object-fit: cover;
-  border: 5px solid #fff;
+    width: 145px;
+    height: 145px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid white;
+    box-shadow: 0 4px 20px #0003;
 }
 
-.card {
-  border: 0;
-  box-shadow: 0 8px 24px #6f42c122;
+/* Other Page Headers */
+
+.page-header {
+    background: linear-gradient(135deg, #101d35, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
 }
 
-.gym,
-.tech-image {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
+/* Information Cards */
+
+.info-card {
+    background-color: white;
+    border-radius: 14px;
+    padding: 25px;
+    height: 100%;
+    text-align: center;
+    box-shadow: 0 4px 15px #0000000d;
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 
-.navbar .nav-link:hover,
-.navbar .nav-link:focus {
-  color: #fff;
+/* Special Feature 1: Animated Cards */
+
+.info-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px #00000020;
 }
 
-img:hover {
-  animation: wiggle 1s infinite;
+.large-icon {
+    font-size: 42px;
+    color: #2563eb;
+    display: block;
+    margin-bottom: 15px;
 }
 
-@keyframes wiggle {
-  0%, 80%, 100% { transform: rotate(0deg); }
-  85% { transform: rotate(5deg); }
-  95% { transform: rotate(-5deg); }
+.hobby-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    transition: transform 0.3s;
 }
 
-/* Friends photo parallax */
-.friends-parallax {
-  position: relative;
-  min-height: 420px;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  isolation: isolate;
-  color: #fff;
-  text-align: center;
-  background-image: linear-gradient(rgba(24, 17, 43, .48), rgba(24, 17, 43, .58)), url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMPWGjZWlm1a8tHtabDt3N8ZU-F59ikic8kPCho5_1Ew&s");
-  background-position: center;
-  background-size: cover;
-  background-attachment: fixed;
+.hobby-image:hover {
+    transform: scale(1.03);
 }
 
-.friends-parallax-content {
-  max-width: 700px;
-  padding: 5rem 1.5rem;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, .7);
+/* Projects Page */
+
+.project-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
-.friends-parallax h2 {
-  font-size: clamp(2.25rem, 5vw, 3.5rem);
-  font-weight: 700;
+.project-links a {
+    background-color: #2563eb;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
 }
 
-@media (max-width: 767.98px), (prefers-reduced-motion: reduce) {
-  .friends-parallax {
-    background-attachment: scroll;
-  }
+.project-links a:hover {
+    background-color: #101d35;
 }
 
-
-/* Make the parallax motion easy to see: the section scrolls over its fixed photo. */
-.friends-parallax {
-  min-height: 100vh;
-  background-attachment: fixed;
+.project-card {
+    background-color: white;
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 35px;
+    box-shadow: 0 4px 15px #0000000d;
 }
 
-.friends-parallax-content {
-  width: min(90%, 680px);
-  padding: 2.5rem 3rem;
-  border: 1px solid rgba(255, 255, 255, .35);
-  border-radius: 1.25rem;
-  background: rgba(24, 17, 43, .72);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, .28);
-  backdrop-filter: blur(5px);
+.project-card h2 {
+    color: #2563eb;
 }
 
-@media (max-width: 767.98px), (prefers-reduced-motion: reduce) {
-  .friends-parallax {
-    min-height: 75vh;
-    background-attachment: scroll;
-  }
-  .friends-parallax-content {
-    padding: 2rem 1.5rem;
-  }
+.project-card iframe {
+    display: block;
+    width: 100%;
+    height: 500px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background-color: white;
 }
+
+.placeholder-box {
+    min-height: 250px;
+    border: 2px dashed #94a3b8;
+    border-radius: 12px;
+    background-color: #e2e8f0;
+    color: #475569;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+}
+
+.placeholder-box i {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+/* Uiverse.io Button
+   Adapted from SteveBloX
+   https://uiverse.io/SteveBloX/short-fish-35
+   MIT License - see license notice below.
+*/
+
+.uiverse-button {
+    width: 150px;
+    height: 60px;
+    border: 3px solid #315cfd;
+    border-radius: 45px;
+    transition: all 0.3s;
+    cursor: pointer;
+    background: white;
+    font-size: 1.2em;
+    font-weight: 550;
+    color: #315cfd;
+}
+
+.uiverse-button:hover {
+    background-color: #315cfd;
+    color: white;
+}
+
+/* Special Feature 2: Scroll Progress Bar */
+
+#progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 4px;
+    background-color: #38bdf8;
+    z-index: 2000;
+}
+
+/* Dark Mode */
+
+body.dark {
+    background-color: #0f172a;
+    color: #e2e8f0;
+}
+
+.dark .info-card,
+.dark .project-card {
+    background-color: #1e293b;
+}
+
+.dark .placeholder-box {
+    background-color: #334155;
+    color: white;
+}
+
+.dark .project-card h2,
+.dark .large-icon,
+.dark main a:not(.btn):not(.project-links a) {
+    color: #60a5fa;
+}
+
+/* Footer */
+
+footer {
+    background-color: #101d35;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+footer a {
+    display: inline-block;
+    margin: 5px 12px;
+    color: #cbd5e1;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* Mobile Styling */
+
+@media (max-width: 767px) {
+
+    .hero {
+        min-height: 420px;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .avatar {
+        width: 115px;
+        height: 115px;
+    }
+
+    .page-header {
+        padding: 45px 15px;
+    }
+
+    .project-card {
+        padding: 18px;
+    }
+
+    .project-card iframe {
+        height: 400px;
+    }
+
+    .project-links a {
+        padding: 8px 12px;
+    }
+
+    footer a {
+        display: block;
+        margin: 10px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
+
+/*
+MIT License
+
+Copyright (c) 2026 SteveBloX
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+*/
